@@ -1,0 +1,42 @@
+{
+  "name": "自定义浏览器目标示例",
+  "provider": "自定义浏览器工具",
+  "category": "浏览器工具",
+  "description": "复制这份文件后，填入真实入口 URL、选择器和结果抓取方式。",
+  "docsUrl": "",
+  "isTemplate": true,
+  "loginRequired": true,
+  "browserType": "chromium",
+  "model": "",
+  "setupNotes": ["先填入真实入口 URL。", "再用设置页健康检查确认选择器可用。"],
+  "targetUrl": "",
+  "verificationState": "template",
+  "promptTemplate": "{{prompt}}",
+  "launchOptions": {
+    "headless": false,
+    "channel": "chrome",
+    "userDataDir": "./.playwright-profile"
+  },
+  "selectors": {
+    "ready": ["textarea", "[role='textbox']", "[contenteditable='true']"],
+    "promptInput": ["textarea", "[role='textbox']", "[contenteditable='true']"],
+    "uploadInput": ["input[type='file']"],
+    "submitButton": ["button[type='submit']"],
+    "resultDownloadLink": ["a[download]"],
+    "resultImage": ["img"],
+    "resultVideo": ["video"],
+    "statusText": ["[role='status']", "[aria-live='polite']"]
+  },
+  "timings": {
+    "defaultTimeoutMs": 45000,
+    "navigationTimeoutMs": 45000,
+    "readyTimeoutMs": 45000,
+    "resultTimeoutMs": 720000
+  },
+  "result": {
+    "timeoutMs": 720000,
+    "fileName": "browser-output.mp4",
+    "mimeType": "video/mp4",
+    "videoAttribute": "src"
+  }
+}

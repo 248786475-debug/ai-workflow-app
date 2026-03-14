@@ -1,0 +1,96 @@
+{
+  "id": "seedance-2",
+  "name": "Seedance 2.0",
+  "provider": "即梦AI",
+  "category": "视频生成",
+  "description": "优先尝试浏览器自动化；如果页面结构变化或健康检查未通过，会自动降级到即梦网页端的半自动 / 手动生成。",
+  "docsUrl": "https://www.volcengine.com/docs/82379/2223965",
+  "isTemplate": false,
+  "loginRequired": true,
+  "tags": [
+    "video",
+    "seedance",
+    "browser",
+    "volcengine"
+  ],
+  "browserType": "chromium",
+  "model": "Seedance 2.0",
+  "manualFallback": true,
+  "manualPortalName": "即梦AI 网页端",
+  "manualSteps": [
+    "打开即梦AI网页端并确认当前账号已登录。",
+    "将系统生成的视频提示词粘贴到文生视频输入框。",
+    "按需上传参考图或其他素材后提交生成。",
+    "等待生成完成并下载视频结果。"
+  ],
+  "setupNotes": [
+    "首次运行前先在同一浏览器 profile 中登录即梦AI或相关火山账号。",
+    "如果自动化失败，系统会保留手动任务单，你可以直接跳去网页端继续生成。"
+  ],
+  "targetUrl": "https://jimeng.jianying.com/ai-tool/home",
+  "verificationState": "verified",
+  "promptTemplate": "{{approvedPrompt}}\n\n参考图提示词：\n{{referencePrompt}}\n\n分镜：\n{{storyboard}}\n\n视频提示词：\n{{videoPrompt}}",
+  "launchOptions": {
+    "headless": false,
+    "userDataDir": "./.playwright-profile"
+  },
+  "steps": [],
+  "selectors": {
+    "ready": [
+      "textarea",
+      "[role='textbox']",
+      "[contenteditable='true']"
+    ],
+    "promptInput": [
+      "textarea",
+      "[role='textbox']",
+      "[contenteditable='true']"
+    ],
+    "uploadInput": [
+      "input[type='file']",
+      "input[accept*='image']",
+      "input[accept*='video']"
+    ],
+    "submitButton": [
+      "button[class*='submit-button']",
+      "button:has-text('生成视频')",
+      "button:has-text('立即生成')",
+      "button:has-text('开始生成')",
+      "button:has-text('Generate')",
+      "button[type='submit']"
+    ],
+    "resultDownloadLink": [
+      "a[download]"
+    ],
+    "resultVideo": [
+      "video",
+      "[class*='video'] video",
+      "[data-testid*='video'] video"
+    ],
+    "statusText": [
+      "[role='status']",
+      "[aria-live='polite']",
+      "[data-role='generation-status']"
+    ]
+  },
+  "timings": {
+    "defaultTimeoutMs": 45000,
+    "navigationTimeoutMs": 45000,
+    "readyTimeoutMs": 45000,
+    "resultTimeoutMs": 720000
+  },
+  "result": {
+    "timeoutMs": 720000,
+    "fileName": "seedance-output.mp4",
+    "mimeType": "video/mp4",
+    "downloadTriggerSelector": [
+      "button:has-text('下载')",
+      "button:has-text('导出')",
+      "button:has-text('Download')"
+    ],
+    "downloadAttribute": "href",
+    "videoAttribute": "src"
+  },
+  "verificationMode": "assisted",
+  "verifiedAt": "2026-03-14T04:53:59.537Z"
+}

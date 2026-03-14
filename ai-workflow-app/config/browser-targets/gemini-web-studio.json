@@ -1,0 +1,93 @@
+{
+  "id": "gemini-web-studio",
+  "name": "Gemini 网页工作台",
+  "provider": "Google Gemini",
+  "category": "多模态工作台",
+  "description": "适合在 Gemini 网页端登录后上传素材、扩写提示词，并抓取图片或下载结果文件。",
+  "docsUrl": "https://support.google.com/gemini/answer/16275805",
+  "isTemplate": false,
+  "loginRequired": true,
+  "tags": [
+    "gemini",
+    "multimodal",
+    "browser",
+    "google"
+  ],
+  "browserType": "chromium",
+  "model": "Gemini App",
+  "manualFallback": true,
+  "manualPortalName": "Gemini 网页端",
+  "manualSteps": [
+    "打开 Gemini 网页端并确认当前账号已登录。",
+    "粘贴当前节点生成的提示词，必要时补充图片参考。",
+    "提交生成并等待返回图片结果。",
+    "下载图片文件后回到工作台继续后续流程。"
+  ],
+  "setupNotes": [
+    "首次运行前请先在当前 profile 中登录 Gemini 网页端。",
+    "Gemini 网页端界面更新较频繁，建议每次正式跑批前先测试一次目标。",
+    "如果自动化失败，系统会保留手动任务单，你可以直接跳转到网页端继续生成。"
+  ],
+  "targetUrl": "https://gemini.google.com/",
+  "verificationState": "verified",
+  "promptTemplate": "{{prompt}}",
+  "launchOptions": {
+    "headless": false,
+    "userDataDir": "./.playwright-profile"
+  },
+  "selectors": {
+    "ready": [
+      "textarea",
+      "[role='textbox']",
+      "[contenteditable='true']"
+    ],
+    "promptInput": [
+      "textarea",
+      "[role='textbox']",
+      "[contenteditable='true']"
+    ],
+    "uploadInput": [
+      "input[type='file']",
+      "input[accept*='image']",
+      "input[accept*='video']"
+    ],
+    "submitButton": [
+      "button[aria-label='Send message']",
+      "button:has-text('Run')",
+      "button:has-text('Send')",
+      "button:has-text('发送')",
+      "button[type='submit']"
+    ],
+    "resultDownloadLink": [
+      "a[download]"
+    ],
+    "resultImage": [
+      "img[src^='blob:']",
+      "article img",
+      "main img"
+    ],
+    "statusText": [
+      "[role='status']",
+      "[aria-live='polite']",
+      "[data-role='generation-status']"
+    ]
+  },
+  "timings": {
+    "defaultTimeoutMs": 45000,
+    "navigationTimeoutMs": 45000,
+    "readyTimeoutMs": 45000,
+    "resultTimeoutMs": 420000
+  },
+  "result": {
+    "timeoutMs": 420000,
+    "fileName": "gemini-browser-output.png",
+    "mimeType": "image/png",
+    "downloadTriggerSelector": [
+      "button:has-text('Download')",
+      "button:has-text('下载')"
+    ],
+    "downloadAttribute": "href"
+  },
+  "verificationMode": "automatic",
+  "verifiedAt": "2026-03-14T04:25:39.984Z"
+}

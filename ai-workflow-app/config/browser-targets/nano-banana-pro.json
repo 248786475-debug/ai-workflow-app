@@ -1,0 +1,106 @@
+{
+  "id": "nano-banana-pro",
+  "name": "Nano Banana Pro",
+  "provider": "Google AI Studio",
+  "category": "图像生成",
+  "description": "通过 Google AI Studio 登录后提交 Nano Banana 图像提示词和参考素材，再抓取生成结果图或下载文件。",
+  "docsUrl": "https://ai.google.dev/gemini-api/docs/image-generation",
+  "isTemplate": false,
+  "loginRequired": true,
+  "tags": [
+    "image",
+    "nano-banana",
+    "browser",
+    "google"
+  ],
+  "browserType": "chromium",
+  "model": "gemini-3-pro-image-preview",
+  "manualFallback": true,
+  "manualPortalName": "Google AI Studio",
+  "manualSteps": [
+    "打开 Google AI Studio 并确认当前账号已登录。",
+    "把当前节点生成的图像提示词粘贴到输入框。",
+    "按需上传参考图或素材后提交生成。",
+    "等待结果完成并下载图片文件。"
+  ],
+  "setupNotes": [
+    "首次运行前请先登录 Google AI Studio，并确认当前账号具备图像生成功能。",
+    "建议先人工跑一遍生成流程，再按当前页面结构微调 selectors。",
+    "如果自动化失败，系统会保留手动任务单，你可以直接跳转到网页端继续生成。"
+  ],
+  "targetUrl": "https://aistudio.google.com/",
+  "verificationState": "verified",
+  "promptTemplate": "{{referencePrompt}}\n\n{{prompt}}",
+  "launchOptions": {
+    "headless": false,
+    "userDataDir": "./.playwright-profile"
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selectors": [
+        "a:has-text('Try our models')",
+        "a:has-text('Get started')"
+      ],
+      "timeoutMs": 15000
+    },
+    {
+      "action": "waitForTimeout",
+      "value": 2500
+    }
+  ],
+  "selectors": {
+    "ready": [
+      "textarea",
+      "[role='textbox']",
+      "[contenteditable='true']"
+    ],
+    "promptInput": [
+      "textarea",
+      "[role='textbox']",
+      "[contenteditable='true']"
+    ],
+    "uploadInput": [
+      "input[type='file']",
+      "input[accept*='image']",
+      "input[accept*='png']"
+    ],
+    "submitButton": [
+      "button:has-text('Generate')",
+      "button:has-text('Run')",
+      "button:has-text('生成')",
+      "button[type='submit']"
+    ],
+    "resultDownloadLink": [
+      "a[download]"
+    ],
+    "resultImage": [
+      "img[src^='blob:']",
+      "main img",
+      "[data-testid*='image'] img"
+    ],
+    "statusText": [
+      "[role='status']",
+      "[aria-live='polite']",
+      "[data-role='generation-status']"
+    ]
+  },
+  "timings": {
+    "defaultTimeoutMs": 45000,
+    "navigationTimeoutMs": 45000,
+    "readyTimeoutMs": 45000,
+    "resultTimeoutMs": 420000
+  },
+  "result": {
+    "timeoutMs": 420000,
+    "fileName": "nano-banana-output.png",
+    "mimeType": "image/png",
+    "downloadTriggerSelector": [
+      "button:has-text('Download')",
+      "button:has-text('下载')"
+    ],
+    "downloadAttribute": "href"
+  },
+  "verificationMode": "manual",
+  "verifiedAt": "2026-03-14T04:30:03.531Z"
+}

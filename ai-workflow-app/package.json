@@ -7,6 +7,8 @@
     "dev": "node scripts/dev.mjs",
     "dev:api": "node scripts/run-api-watch.mjs",
     "dev:web": "vite --host 127.0.0.1 --port 4173",
+    "dev:lan": "node scripts/dev-lan.mjs",
+    "start:lan": "HOST=0.0.0.0 PORT=4173 node server.js",
     "prepare": "husky",
     "start": "node server.js",
     "build": "vite build",
